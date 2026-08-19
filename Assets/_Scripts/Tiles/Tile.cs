@@ -8,6 +8,7 @@ public abstract class Tile : MonoBehaviour
   public string TileName;
   [SerializeField] protected SpriteRenderer _renderer;
   [SerializeField] private GameObject _highlight;
+  [SerializeField] private GameObject _moveHighlight;
   [SerializeField] public bool _IsWalkable;
 
 
@@ -62,5 +63,9 @@ public abstract class Tile : MonoBehaviour
       unit.OccupiedTile = this;
       UnitManager.Instance.SetSelectedHero(null);
     }
+  }
+  public void SetMoveHighlight(bool active)
+  {
+    _moveHighlight?.SetActive(active);
   }
 }

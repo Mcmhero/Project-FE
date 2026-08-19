@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -10,6 +11,7 @@ public class UnitManager : MonoBehaviour
     private List<ScriptableUnit> _units;
 
     public BaseHero SelectedHero;
+    public List<Tile> _rangeTiles = new List<Tile>();
     void Awake(){
         Instance = this;
         _units = Resources.LoadAll<ScriptableUnit>("Units").ToList();
@@ -46,5 +48,25 @@ public class UnitManager : MonoBehaviour
         SelectedHero = hero;
         MenuManager.Instance.ShowSelectedHero(hero);
 
+        if (hero != null)
+        {
+            ShowHeroRange(hero.OccupiedTile);
+        }
+
+    }
+    private void ShowHeroRange(Tile centerTile)
+    {
+     Vector2 pos = centerTile.transform.position;
+
+     for(int x = -1; x <= 1; x++)
+        {
+            for (int y = -1; y <= 1; y++)
+            {
+                if(x == 0 && y == 0) continue;
+
+                Vector2 checkpos = new Vector2(pos.X + x, pos.Y + y)
+                var tile = Gridmanager
+            }
+        }   
     }
 }
