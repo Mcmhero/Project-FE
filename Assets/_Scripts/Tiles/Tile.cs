@@ -37,8 +37,9 @@ public abstract class Tile : MonoBehaviour
       else{
         if(UnitManager.Instance.SelectedHero != null){
           var enemy = (BaseEnemy) OccupiedUnit;
-          enemy._health = enemy._health - OccupiedUnit._attack;
+          enemy._health -= UnitManager.Instance.SelectedHero._attack;
           if (enemy._health <= 0 ) {
+            OccupiedUnit = null;
             Destroy(enemy.gameObject);
           }
           UnitManager.Instance.SetSelectedHero(null);
@@ -49,7 +50,10 @@ public abstract class Tile : MonoBehaviour
     }
     else{
       if (UnitManager.Instance.SelectedHero != null){
-        SetUnit(UnitManager.Instance.SelectedHero);
+        if (_moveHighlight.activeSelf)
+        {
+          SetUnit(UnitManager.Instance.SelectedHero); 
+        }
       }
     }
 

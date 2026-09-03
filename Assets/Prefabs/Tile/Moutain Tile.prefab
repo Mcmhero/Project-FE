@@ -102,5 +102,6 @@ MonoBehaviour:
   TileName: Mountain
   _renderer: {fileID: 3194373270639165463}
   _highlight: {fileID: 4691886791137160136}
+  _moveHighlight: {fileID: 4804949463385387073}
   _IsWalkable: 0
   OccupiedUnit: {fileID: 0}

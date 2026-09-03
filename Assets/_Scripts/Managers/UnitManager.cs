@@ -1,8 +1,5 @@
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using System.Numerics;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class UnitManager : MonoBehaviour
@@ -45,6 +42,7 @@ public class UnitManager : MonoBehaviour
     }
 
     public void SetSelectedHero(BaseHero hero){
+        ClearRangeHighlights();
         SelectedHero = hero;
         MenuManager.Instance.ShowSelectedHero(hero);
 
@@ -56,7 +54,7 @@ public class UnitManager : MonoBehaviour
     }
     private void ShowHeroRange(Tile centerTile)
     {
-     Vector2 pos = centerTile.transform.position;
+     UnityEngine.Vector2 pos = centerTile.transform.position;
 
      for(int x = -1; x <= 1; x++)
         {
@@ -64,9 +62,23 @@ public class UnitManager : MonoBehaviour
             {
                 if(x == 0 && y == 0) continue;
 
-                Vector2 checkpos = new Vector2(pos.X + x, pos.Y + y)
-                var tile = Gridmanager
+                UnityEngine.Vector2 checkpos = new UnityEngine.Vector2(pos.x + x, pos.y + y);
+                var tile = GridManager.Instance.GetTileAtPosition(checkpos);
+
+                if (tile != null && tile.Walkable)
+                {
+                    tile.SetMoveHighlight(true);
+                    _rangeTiles.Add(tile);
+                }
             }
         }   
+    }
+    private void ClearRangeHighlights()
+    {
+        foreach (var tile in _rangeTiles)
+        {
+            tile.SetMoveHighlight(false);
+        }
+        _rangeTiles.Clear();
     }
 }
