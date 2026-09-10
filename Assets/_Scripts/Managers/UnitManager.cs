@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.Mathematics;
 using UnityEngine;
 
 public class UnitManager : MonoBehaviour
@@ -38,7 +40,7 @@ public class UnitManager : MonoBehaviour
     }
 
     private T GetRandomUnit<T>(Faction faction) where T : BaseUnit {
-        return (T)_units.Where(u=> u.Faction == faction).OrderBy(o => Random.value).First().UnitPrefab;
+        return (T)_units.Where(u=> u.Faction == faction).OrderBy(o => UnityEngine.Random.value).First().UnitPrefab;
     }
 
     public void SetSelectedHero(BaseHero hero){
@@ -55,17 +57,19 @@ public class UnitManager : MonoBehaviour
     private void ShowHeroRange(Tile centerTile)
     {
      UnityEngine.Vector2 pos = centerTile.transform.position;
-
-     for(int x = -1; x <= 1; x++)
-        {
-            for (int y = -1; y <= 1; y++)
+     int rollRange = 1;
+     for (int x = -rollRange; x <= rollRange; x++)
+    {
+        for (int y = -rollRange; y <= rollRange; y++)
             {
                 if(x == 0 && y == 0) continue;
+
+                if (Mathf.Abs(x) + Mathf.Abs(y) > rollRange) continue;
 
                 UnityEngine.Vector2 checkpos = new UnityEngine.Vector2(pos.x + x, pos.y + y);
                 var tile = GridManager.Instance.GetTileAtPosition(checkpos);
 
-                if (tile != null && tile.Walkable)
+                if (tile != null && tile._IsWalkable)
                 {
                     tile.SetMoveHighlight(true);
                     _rangeTiles.Add(tile);
